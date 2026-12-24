@@ -18,9 +18,9 @@
 `Explore. Extract. Understand.`
 
 **Version:** 1.0.0  
-**Creator:** [@explorearafat](https://github.com/explorearafat)  
-**GitHub:** [github.com/explorearafat](https://github.com/explorearafat)  
-**Instagram:** [instagram.com/explorearafat](https://instagram.com/explorearafat)  
+**Creator:** [@explorefaith](https://github.com/explorefaith)  
+**GitHub:** [github.com/explorefaith](https://github.com/explorefaith)  
+**Instagram:** [instagram.com/explorefaith](https://instagram.com/explorefaith)  
 **License:** MIT
 
 OmniTrace is a local-first, modular Python application for extracting metadata, text, structure, location data, and forensic facts from files. It provides a premium interactive terminal interface and a complete command-line interface, both backed by one central extraction engine.
@@ -170,7 +170,7 @@ The **Settings → Dependency check** menu and `python main.py doctor` show exac
 ### Linux
 
 ```bash
-git clone https://github.com/explorearafat/OmniTrace.git
+git clone https://github.com/explorefaith/OmniTrace.git
 cd OmniTrace
 
 python3 -m venv .venv
@@ -196,7 +196,7 @@ python main.py
 ### Windows
 
 ```powershell
-git clone https://github.com/explorearafat/OmniTrace.git
+git clone https://github.com/explorefaith/OmniTrace.git
 cd OmniTrace
 
 py -3.11 -m venv .venv
@@ -698,10 +698,10 @@ OMNITRACE
 Universal Data Intelligence Toolkit
 
 Version: 1.0.0
-Creator: @explorearafat
+Creator: @explorefaith
 
-GitHub: github.com/explorearafat
-Instagram: instagram.com/explorearafat
+GitHub: github.com/explorefaith
+Instagram: instagram.com/explorefaith
 
 Explore. Extract. Understand.
 ```

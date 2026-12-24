@@ -21,7 +21,7 @@ from extractors.base import BaseExtractor, ExtractionContext, ModuleResult
 PLUGIN = {
     "name": "sidecar_notes",
     "version": "1.0.0",
-    "author": "@explorearafat",
+    "author": "@explorefaith",
     "description": "Reads optional analyst sidecar notes (*.notes.txt / *.notes.md) next to a file.",
 }
 

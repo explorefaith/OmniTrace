@@ -7,9 +7,9 @@ APP_DISPLAY_NAME = "OMNITRACE"
 VERSION = "1.0.0"
 TAGLINE = "Explore. Extract. Understand."
 SUBTITLE = "Universal Data Intelligence Toolkit"
-CREATOR = "@explorearafat"
-GITHUB_URL = "https://github.com/explorearafat"
-INSTAGRAM_URL = "https://instagram.com/explorearafat"
+CREATOR = "@explorefaith"
+GITHUB_URL = "https://github.com/explorefaith"
+INSTAGRAM_URL = "https://instagram.com/explorefaith"
 LICENSE_NAME = "MIT License"
 SCHEMA_VERSION = "1.0"
 
@@ -33,10 +33,10 @@ ABOUT_LOGO = r"""OMNITRACE
 Universal Data Intelligence Toolkit
 
 Version: 1.0.0
-Creator: @explorearafat
+Creator: @explorefaith
 
-GitHub: github.com/explorearafat
-Instagram: instagram.com/explorearafat
+GitHub: github.com/explorefaith
+Instagram: instagram.com/explorefaith
 
 Explore. Extract. Understand."""
 

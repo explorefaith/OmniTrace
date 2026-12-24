@@ -84,4 +84,4 @@ OmniTrace runs with the invoking user's permissions. It does not request elevati
 
 ## Reporting security issues
 
-This is a local open-source project by `@explorearafat`. Report suspected vulnerabilities privately via GitHub: <https://github.com/explorearafat>.
+This is a local open-source project by `@explorefaith`. Report suspected vulnerabilities privately via GitHub: <https://github.com/explorefaith>.

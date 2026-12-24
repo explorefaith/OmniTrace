@@ -189,7 +189,7 @@ def test_cli_plugins_themes_doctor_about_coords(examples_dir, tmp_path):
     about = invoke("about")
     assert about.exit_code == 0
     assert "Version: 1.0.0" in about.stdout
-    assert "github.com/explorearafat" in about.stdout
+    assert "github.com/explorefaith" in about.stdout
     coords = invoke("coords", "34.0522,-118.2437")
     assert coords.exit_code == 0
     assert "openstreetmap.org" in coords.stdout

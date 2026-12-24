@@ -2,7 +2,7 @@
 """OmniTrace entry point.
 
 Explore. Extract. Understand.
-Creator: @explorearafat
+Creator: @explorefaith
 """
 
 from __future__ import annotations

@@ -31,7 +31,7 @@ def test_json_report_contents(engine, examples_dir):
     assert payload["report"]["generator"] == "OmniTrace"
     assert payload["report"]["generator_version"] == "1.0.0"
     assert payload["report"]["tagline"] == "Explore. Extract. Understand."
-    assert payload["report"]["creator"] == "@explorearafat"
+    assert payload["report"]["creator"] == "@explorefaith"
     r = payload["result"]
     assert r["artifact"]["name"] == "sample_image.jpg"
     assert r["file_type"]["kind"] == "jpeg"
@@ -81,7 +81,7 @@ def test_txt_report_branded_and_complete(engine, examples_dir):
     assert "camera_make [embedded]" in text
     assert "openstreetmap.org" in text
     assert "No embedded GPS" not in text
-    assert "Creator: @explorearafat" in text
+    assert "Creator: @explorefaith" in text
     assert result.hashes["sha256"] in text
 
 
@@ -105,7 +105,7 @@ def test_html_report_self_contained_and_escaped(engine, examples_dir, tmp_path):
     assert "<style>" in html and "</style>" in html
     assert "http://" not in html.split("</style>")[0].replace("http://www.w3.org", "")  # no external CSS/JS links
     assert "OMNITRACE" in html and "Explore. Extract. Understand." in html
-    assert "@explorearafat" in html
+    assert "@explorefaith" in html
     assert "camera_make" in html and "embedded" in html
     assert "openstreetmap.org" in html
     assert "google.com/maps" in html

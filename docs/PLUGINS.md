@@ -20,7 +20,7 @@ Optional metadata dictionary:
 PLUGIN = {
     "name": "my_plugin",
     "version": "1.0.0",
-    "author": "@explorearafat",
+    "author": "@explorefaith",
     "description": "Short description",
 }
 ```

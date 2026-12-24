@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "@explorearafat" }]
+authors = [{ name = "@explorefaith" }]
 keywords = ["forensics", "metadata", "exif", "gps", "ocr", "pdf", "extraction", "digital-forensics", "cli"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
@@ -56,9 +56,9 @@ scene = ["transformers>=4.40.0", "torch>=2.2.0"]
 omnitrace = "main:main"
 
 [project.urls]
-Homepage = "https://github.com/explorearafat"
-Source = "https://github.com/explorearafat"
-Instagram = "https://instagram.com/explorearafat"
+Homepage = "https://github.com/explorefaith"
+Source = "https://github.com/explorefaith"
+Instagram = "https://instagram.com/explorefaith"
 
 [tool.setuptools]
 py-modules = ["main"]
