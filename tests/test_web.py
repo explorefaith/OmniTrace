@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from extractors.web.fetch import FetchError, decode_html_bytes, fetch_url, validate_public_url
+from omnitrace_toolkit.extractors.web.fetch import FetchError, decode_html_bytes, fetch_url, validate_public_url
 
 
 class LocalHTTPHandler(http.server.SimpleHTTPRequestHandler):

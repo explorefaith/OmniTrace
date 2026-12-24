@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from core.engine import OmniTraceEngine
-from extractors.documents.pdf import extract_pdf_attachments, pdf_date_to_iso
-from extractors.documents.txt import _rtf_to_text
+from omnitrace_toolkit.core.engine import OmniTraceEngine
+from omnitrace_toolkit.extractors.documents.pdf import extract_pdf_attachments, pdf_date_to_iso
+from omnitrace_toolkit.extractors.documents.txt import _rtf_to_text
 
 
 def test_pdf_full_extraction(engine, examples_dir):

@@ -13,7 +13,7 @@ OmniTrace is a local-first forensic and metadata toolkit. This document describe
 
 ## URL fetching safeguards
 
-Implemented in `extractors/web/fetch.py`:
+Implemented in `omnitrace_toolkit/extractors/web/fetch.py`:
 
 - Only `http://` and `https://` schemes are accepted.
 - URLs with embedded credentials (`user:pass@host`) are rejected.
@@ -31,7 +31,7 @@ Implemented in `extractors/web/fetch.py`:
 
 ## Archive safety
 
-Implemented in `extractors/archives/common.py`:
+Implemented in `omnitrace_toolkit/extractors/archives/common.py`:
 
 - Member paths are checked for absolute paths, Windows drive paths, `..` traversal, and NUL bytes.
 - Safe extraction preflights entry count, total uncompressed size, and compression ratio, then enforces remaining byte budget while writing.

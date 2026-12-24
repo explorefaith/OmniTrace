@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from core.engine import OmniTraceEngine
-from core.plugin_manager import PluginManager
-from core.workflow import WorkflowError, WorkflowManager, WorkflowRunner, parse_steps
+from omnitrace_toolkit.core.engine import OmniTraceEngine
+from omnitrace_toolkit.core.plugin_manager import PluginManager
+from omnitrace_toolkit.core.workflow import WorkflowError, WorkflowManager, WorkflowRunner, parse_steps
 
 
 def test_builtin_workflows_exist():
@@ -98,7 +98,7 @@ def test_workflow_report_format_from_step(engine, examples_dir, tmp_path):
 
 
 def test_engine_custom_inline_workflow(engine, examples_dir):
-    from core.workflow import Workflow
+    from omnitrace_toolkit.core.workflow import Workflow
 
     wf = Workflow(name="custom_inline", title="Inline", description="", steps=["exif", "gps", "hash"], categories=["image"])
     result = engine.analyze(examples_dir / "sample_image.jpg", workflow=wf)
@@ -112,7 +112,7 @@ def test_engine_custom_inline_workflow(engine, examples_dir):
 
 
 def test_engine_workflow_steps_hash_skipped(engine, examples_dir):
-    from core.workflow import Workflow
+    from omnitrace_toolkit.core.workflow import Workflow
 
     wf = Workflow(name="no_hash", title="No hash", description="", steps=["exif", "timestamp"], categories=["image"])
     result = engine.analyze(examples_dir / "sample_image.jpg", workflow=wf)
@@ -130,7 +130,7 @@ def test_full_intelligence_runs_plugins_and_all(engine, examples_dir):
 
 
 def test_plugin_discovery_and_sidecar(tmp_path, isolated_user_config):
-    from core.config_manager import ConfigManager
+    from omnitrace_toolkit.core.config_manager import ConfigManager
 
     config = ConfigManager()
     manager = PluginManager(config)
@@ -156,7 +156,7 @@ def test_plugin_discovery_and_sidecar(tmp_path, isolated_user_config):
 
 
 def test_plugin_disable_enable_persists(tmp_path, isolated_user_config):
-    from core.config_manager import ConfigManager
+    from omnitrace_toolkit.core.config_manager import ConfigManager
 
     config = ConfigManager()
     manager = PluginManager(config)
@@ -178,7 +178,7 @@ def test_plugin_errors_are_isolated(tmp_path):
     (tmp_path / "invalid.py").write_text("x = 1\n", encoding="utf-8")
     (tmp_path / "good.py").write_text(
         """
-from extractors.base import BaseExtractor, ExtractionContext, ModuleResult
+from omnitrace_toolkit.extractors.base import BaseExtractor, ExtractionContext, ModuleResult
 PLUGIN = {"name": "good_plugin", "version": "0.1", "description": "Good test plugin"}
 class GoodExtractor(BaseExtractor):
     name = "good_extractor"
@@ -221,7 +221,7 @@ def test_plugin_name_conflict_skipped(engine, tmp_path, monkeypatch):
     plugins_dir.mkdir()
     (plugins_dir / "conflict.py").write_text(
         """
-from extractors.base import BaseExtractor, ExtractionContext, ModuleResult
+from omnitrace_toolkit.extractors.base import BaseExtractor, ExtractionContext, ModuleResult
 class FakeExif(BaseExtractor):
     name = "exif"
     category = "image"
@@ -235,10 +235,10 @@ def get_extractors():
     )
     manager = PluginManager(engine.config, directories=[plugins_dir])
     engine.plugin_manager = manager
-    from core.dispatcher import Dispatcher
+    from omnitrace_toolkit.core.dispatcher import Dispatcher
 
     engine.dispatcher = Dispatcher(engine.config, manager)
-    from core.models import FileTypeInfo
+    from omnitrace_toolkit.core.models import FileTypeInfo
 
     decision = engine.dispatcher.route(FileTypeInfo(kind="jpeg", category="image"))
     assert "exif" in decision.names()

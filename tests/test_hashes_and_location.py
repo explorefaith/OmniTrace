@@ -5,8 +5,8 @@ import hmac
 
 import pytest
 
-from tools.file_hash import compute_hashes, infer_algorithm, normalize_algorithms, verify_hash
-from tools.location_parser import format_dms, parse_coordinate_pair, parse_location
+from omnitrace_toolkit.tools.file_hash import compute_hashes, infer_algorithm, normalize_algorithms, verify_hash
+from omnitrace_toolkit.tools.location_parser import format_dms, parse_coordinate_pair, parse_location
 
 
 def test_hashes_match_hashlib(tmp_path):

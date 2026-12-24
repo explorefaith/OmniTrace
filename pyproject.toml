@@ -3,18 +3,19 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "omnitrace"
+name = "omnitrace-toolkit"
 version = "1.0.0"
-description = "OmniTrace — Universal Data Extraction & Digital Forensics Toolkit. Explore. Extract. Understand."
+description = "OmniTrace Toolkit — Universal Data Extraction & Digital Forensics. Explore. Extract. Understand."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "@explorefaith" }]
-keywords = ["forensics", "metadata", "exif", "gps", "ocr", "pdf", "extraction", "digital-forensics", "cli"]
+keywords = ["forensics", "metadata", "exif", "gps", "ocr", "pdf", "extraction", "digital-forensics", "cli", "omnitrace"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Environment :: Console",
+  "Intended Audience :: Developers",
   "Intended Audience :: End Users/Desktop",
   "Intended Audience :: Information Technology",
   "Operating System :: OS Independent",
@@ -22,7 +23,9 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Security",
+  "Topic :: Software Development :: Libraries :: Python Modules",
   "Topic :: Utilities",
 ]
 dependencies = [
@@ -48,25 +51,30 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0.0"]
+dev = ["pytest>=8.0.0", "build>=1.2.0", "twine>=5.0.0"]
 transcription = ["faster-whisper>=1.0.0"]
 scene = ["transformers>=4.40.0", "torch>=2.2.0"]
 
 [project.scripts]
-omnitrace = "main:main"
+omnitrace-toolkit = "omnitrace_toolkit.ui.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/explorefaith"
-Source = "https://github.com/explorefaith"
+Homepage = "https://github.com/explorefaith/OmniTrace"
+Repository = "https://github.com/explorefaith/OmniTrace"
+Issues = "https://github.com/explorefaith/OmniTrace/issues"
+Documentation = "https://github.com/explorefaith/OmniTrace/blob/main/README.md"
 Instagram = "https://instagram.com/explorefaith"
-
-[tool.setuptools]
-py-modules = ["main"]
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["core*", "extractors*", "tools*", "reports*", "ui*"]
-exclude = ["tests*", "examples*", "scripts*", "plugins*", "docs*"]
+include = ["omnitrace_toolkit*"]
+exclude = ["tests*", "examples*", "scripts*", "docs*", "dist*", "build*"]
+
+[tool.setuptools.package-data]
+omnitrace_toolkit = ["py.typed"]
+"omnitrace_toolkit.config" = ["*.toml"]
+"omnitrace_toolkit.themes" = ["*.toml"]
+"omnitrace_toolkit.plugins" = ["*.py", "*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

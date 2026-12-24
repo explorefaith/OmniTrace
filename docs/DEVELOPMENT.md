@@ -9,6 +9,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements-dev.txt
 python -m pip install -e .
 python -m pytest
+omnitrace-toolkit --version
 ```
 
 ## Regenerate sample files
@@ -21,20 +22,20 @@ The generator creates synthetic images (with EXIF/GPS/XMP/IPTC/visible text), PD
 
 ## Code layout
 
-- `core/`: orchestration, models, config, themes, logging, workflow, plugins
-- `extractors/`: extractor implementations grouped by category
-- `tools/`: hashing, duplicates, timestamps, location parsing, batch, comparison
-- `reports/`: JSON/CSV/TXT/HTML renderers and generator
-- `ui/`: Rich display, Typer CLI, interactive app, 18 section modules
+- `omnitrace_toolkit/core/`: orchestration, models, config, themes, logging, workflow, plugins
+- `omnitrace_toolkit/extractors/`: extractor implementations grouped by category
+- `omnitrace_toolkit/tools/`: hashing, duplicates, timestamps, location parsing, batch, comparison
+- `omnitrace_toolkit/reports/`: JSON/CSV/TXT/HTML renderers and generator
+- `omnitrace_toolkit/ui/`: Rich display, Typer CLI, interactive app, 18 section modules
 - `tests/`: pytest suite
 
 ## Adding an extractor
 
-1. Create `extractors/<category>/<name>.py`.
+1. Create `omnitrace_toolkit/extractors/<category>/<name>.py`.
 2. Subclass `BaseExtractor`:
 
 ```python
-from extractors.base import BaseExtractor, ExtractionContext, ModuleResult
+from omnitrace_toolkit.extractors.base import BaseExtractor, ExtractionContext, ModuleResult
 
 class ExampleExtractor(BaseExtractor):
     name = "example"
@@ -59,8 +60,8 @@ class ExampleExtractor(BaseExtractor):
         return result
 ```
 
-3. Route it in `core/dispatcher.py` (`_builtin_for` and optionally `catalog()`).
-4. Add a workflow if it should be opt-in or part of a built-in pipeline (`core/workflow.py`).
+3. Route it in `omnitrace_toolkit/core/dispatcher.py` (`_builtin_for` and optionally `catalog()`).
+4. Add a workflow if it should be opt-in or part of a built-in pipeline (`omnitrace_toolkit/core/workflow.py`).
 5. Add tests in `tests/`.
 6. Run `python -m pytest` and `python -m compileall -q core extractors tools reports ui`.
 
@@ -76,15 +77,15 @@ class ExampleExtractor(BaseExtractor):
 
 ## Adding a plugin
 
-See [`PLUGINS.md`](PLUGINS.md). Plugins can be developed in `plugins/` and reloaded from the UI/CLI without editing core files.
+See [`PLUGINS.md`](PLUGINS.md). Plugins can be developed in `omnitrace_toolkit/plugins/` (bundled) or `~/.config/omnitrace/plugins/` (user) and reloaded from the UI/CLI without editing core files.
 
 ## Adding a workflow
 
-Add an entry to `BUILTIN_WORKFLOWS` in `core/workflow.py`, or create a custom workflow from the CLI/UI. See [`WORKFLOWS.md`](WORKFLOWS.md).
+Add an entry to `BUILTIN_WORKFLOWS` in `omnitrace_toolkit/core/workflow.py`, or create a custom workflow from the CLI/UI. See [`WORKFLOWS.md`](WORKFLOWS.md).
 
 ## Adding a theme
 
-Add `themes/<name>.toml` with `name`, `display_name`, `description`, `[colors]`, and `[components]`. Required color roles: `primary`, `secondary`, `accent`, `success`, `warning`, `error`, `muted`, `text`, `surface`, `border`. Hex values must be `#RRGGBB`. Panel box values: `rounded`, `square`, `heavy`, `double`, `minimal`, `ascii`, `none`.
+Add `omnitrace_toolkit/themes/<name>.toml` with `name`, `display_name`, `description`, `[colors]`, and `[components]`. Required color roles: `primary`, `secondary`, `accent`, `success`, `warning`, `error`, `muted`, `text`, `surface`, `border`. Hex values must be `#RRGGBB`. Panel box values: `rounded`, `square`, `heavy`, `double`, `minimal`, `ascii`, `none`.
 
 ## Testing conventions
 

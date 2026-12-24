@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from core.file_detector import category_for_kind, detect_bytes, detect_file
+from omnitrace_toolkit.core.file_detector import category_for_kind, detect_bytes, detect_file
 
 
 @pytest.mark.parametrize(

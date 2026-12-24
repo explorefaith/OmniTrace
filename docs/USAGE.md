@@ -2,15 +2,17 @@
 
 ## Starting OmniTrace
 
+Install the package with `python -m pip install omnitrace-toolkit` (import name `omnitrace_toolkit`). In a repository checkout, `python main.py` is equivalent to `omnitrace-toolkit`.
+
 ```bash
 # Interactive interface
-python main.py
+omnitrace-toolkit        # or: python main.py / python -m omnitrace_toolkit
 
 # Direct commands
-python main.py --version
-python main.py --help
-python main.py doctor
-python main.py about
+omnitrace-toolkit --version
+omnitrace-toolkit --help
+omnitrace-toolkit doctor
+omnitrace-toolkit about
 ```
 
 Global options (`--no-color`, `--theme NAME`, `--verbose`) go **before** the subcommand:

@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from core.engine import OmniTraceEngine
-from tools.batch_processor import BatchProcessor, collect_files
-from tools.metadata_comparator import compare_results
+from omnitrace_toolkit.core.engine import OmniTraceEngine
+from omnitrace_toolkit.tools.batch_processor import BatchProcessor, collect_files
+from omnitrace_toolkit.tools.metadata_comparator import compare_results
 
 
 def test_collect_files_filters_and_dedup(tmp_path):
@@ -156,7 +156,7 @@ def test_compare_images_gps_difference(engine, examples_dir, tmp_path):
 
 
 def test_compare_files_cli_helper(engine, examples_dir, tmp_path):
-    from tools.metadata_comparator import compare_files
+    from omnitrace_toolkit.tools.metadata_comparator import compare_files
 
     copy = tmp_path / "copy.json"
     shutil.copyfile(examples_dir / "sample_data.json", copy)

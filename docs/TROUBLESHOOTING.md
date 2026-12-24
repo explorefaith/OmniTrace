@@ -8,17 +8,17 @@ You are not running inside the environment where dependencies were installed.
 ```bash
 # Linux/macOS
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install omnitrace-toolkit    # or: python -m pip install -e .
 
 # Windows PowerShell
 .venv\Scripts\activate
-python -m pip install -r requirements.txt
+python -m pip install omnitrace-toolkit    # or: python -m pip install -e .
 ```
 
 Or run directly with the venv interpreter:
 
 ```bash
-.venv/bin/python main.py
+.venv/bin/omnitrace-toolkit
 # Windows: .venv\Scripts\python.exe main.py
 ```
 
@@ -36,7 +36,7 @@ Install build prerequisites for your distro (e.g. `python3-dev`, `build-essentia
 ### OCR unavailable / `tesseract executable not found`
 - Install Tesseract: `sudo pacman -S tesseract tesseract-data-eng` (Arch), `sudo apt install tesseract-ocr tesseract-ocr-eng` (Debian/Ubuntu), `winget install UB-Mannheim.TesseractOCR` (Windows).
 - Ensure `tesseract --version` works in the same shell.
-- Or set the absolute path: `python main.py` → Settings → Change a setting → `ocr.tesseract_cmd = /full/path/to/tesseract`.
+- Or set the absolute path: `omnitrace-toolkit` → Settings → Change a setting → `ocr.tesseract_cmd = /full/path/to/tesseract`.
 - Non-English text needs the corresponding Tesseract language pack; set `ocr.language` (e.g. `deu`, `fra`, or `eng+deu`).
 - OCR on very large images is downscaled to `extraction.image_ocr_max_dimension` (default 2600).
 
@@ -52,7 +52,7 @@ Install build prerequisites for your distro (e.g. `python3-dev`, `build-essentia
 ### RAR inspection unavailable
 - Requires the `rarfile` Python package **and** an `unrar`-compatible executable (`unrar`, `unar`, `bsdtar`, `7z`, `7zz`).
 - On Debian/Ubuntu the `unrar-free` package may not support all RAR versions; install nonfree `unrar` or use `bsdtar`/`7z` if available.
-- Check `python main.py doctor`.
+- Check `omnitrace-toolkit doctor`.
 
 ### 7-Zip / ISO files are not parsed
 Detected but intentionally unsupported in this build. OmniTrace still computes hashes and filesystem facts. Extract them with `7z`/mount tools first, then analyse the extracted files.
@@ -77,7 +77,7 @@ Install `antiword` / `catppt`. Without them the extractor is reported as unavail
 Private/loopback targets are blocked by default. For trusted local testing:
 
 ```bash
-python main.py web http://127.0.0.1:8000/page.html --yes --allow-private
+omnitrace-toolkit web http://127.0.0.1:8000/page.html --yes --allow-private
 ```
 
 or set `web.allow_private_addresses=true` in settings.
@@ -114,7 +114,7 @@ Use a higher-resolution image, crop to the text region, or adjust `ocr.psm`. Omn
 ## Terminal / UI
 
 ### Colors are wrong or unreadable
-Use `python main.py --no-color ...` or `python main.py themes --set classic`. Themes are stored in `~/.config/omnitrace/settings.toml`.
+Use `omnitrace-toolkit --no-color ...` or `omnitrace-toolkit themes --set classic`. Themes are stored in `~/.config/omnitrace/settings.toml`.
 
 ### Tables truncate long values
 Rich tables wrap or truncate long digests/paths in narrow terminals. Widen the terminal, use `--print-json`, or inspect the generated JSON/TXT/HTML reports which contain full values.
@@ -139,15 +139,15 @@ rm ~/.config/omnitrace/settings.toml
 ```
 
 ### Plugin fails to load
-`python main.py plugins list` displays the exact error. Common causes: missing `get_extractors()`, invalid category, exception during import, or name conflict with a built-in extractor (conflicting plugins are skipped).
+`omnitrace-toolkit plugins list` displays the exact error. Common causes: missing `get_extractors()`, invalid category, exception during import, or name conflict with a built-in extractor (conflicting plugins are skipped).
 
 ## Diagnostics
 
 ```bash
-python main.py --version
-python main.py doctor
+omnitrace-toolkit --version
+omnitrace-toolkit doctor
 python -m pytest
-python main.py --verbose scan examples/sample_image.jpg
+omnitrace-toolkit --verbose scan examples/sample_image.jpg
 ```
 
 When reporting an issue, include the command, OmniTrace version, OS/Python version, and the relevant warning/error text. Do not include sensitive file contents.

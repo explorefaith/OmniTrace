@@ -2,7 +2,7 @@
 
 Plugins let you add local extractors without modifying OmniTrace's core routing. They are ordinary Python modules loaded from:
 
-1. `plugins/` in the project directory
+1. `omnitrace_toolkit/plugins/` (bundled with the package)
 2. `~/.config/omnitrace/plugins/` (or `$OMNITRACE_CONFIG_DIR/plugins`)
 
 > **Trust warning:** plugins execute as normal Python code with your user permissions. Only install or run plugins you trust.
@@ -36,7 +36,7 @@ Each extractor must:
 ## Minimal example
 
 ```python
-from extractors.base import BaseExtractor, ExtractionContext, ModuleResult
+from omnitrace_toolkit.extractors.base import BaseExtractor, ExtractionContext, ModuleResult
 
 
 class MyExtractor(BaseExtractor):
@@ -90,17 +90,17 @@ Set `provenance` to accurately describe the origin of `result.metadata`:
 ## Enabling and disabling
 
 ```bash
-python main.py plugins list
-python main.py plugins disable sidecar_notes
-python main.py plugins enable sidecar_notes
-python main.py plugins reload
+omnitrace-toolkit plugins list
+omnitrace-toolkit plugins disable sidecar_notes
+omnitrace-toolkit plugins enable sidecar_notes
+omnitrace-toolkit plugins reload
 ```
 
 Disabled plugin names are stored in `plugins.disabled` in user settings. Disabled plugins are listed but not loaded into routing.
 
 ## Example: sidecar notes plugin
 
-[`plugins/sidecar_notes.py`](../plugins/sidecar_notes.py) looks for:
+[`omnitrace_toolkit/plugins/sidecar_notes.py`](../omnitrace_toolkit/plugins/sidecar_notes.py) looks for:
 
 ```text
 photo.jpg.notes.txt
@@ -114,7 +114,7 @@ If present, it reads the sidecar (max 128 KiB), records SHA-256, text, entities 
 ## Scaffolding
 
 ```bash
-python main.py plugins template my_plugin.py
+omnitrace-toolkit plugins template my_plugin.py
 ```
 
 or **Interactive → Plugin Manager → Create plugin template**. The generated file is immediately loadable and can be edited in place.

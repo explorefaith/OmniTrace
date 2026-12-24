@@ -40,15 +40,17 @@ It is built as a real, working toolkit: every menu option is connected to actual
 7. [Command-Line Reference](#command-line-reference)
 8. [Connected Workflows](#connected-workflows)
 9. [Reports](#reports)
-10. [Sample Files](#sample-files)
-11. [Project Structure](#project-structure)
-12. [Configuration & Themes](#configuration--themes)
-13. [Plugins](#plugins)
-14. [Privacy, Security & Limitations](#privacy-security--limitations)
-15. [Testing](#testing)
-16. [Troubleshooting](#troubleshooting)
-17. [Documentation](#documentation)
-18. [Acknowledgements](#acknowledgements)
+10. [Python Library API](#python-library-api)
+11. [Sample Files](#sample-files)
+12. [Project Structure](#project-structure)
+13. [Configuration & Themes](#configuration--themes)
+14. [Plugins](#plugins)
+15. [Privacy, Security & Limitations](#privacy-security--limitations)
+16. [Testing](#testing)
+17. [Building & Publishing to PyPI](#building--publishing-to-pypi)
+18. [Troubleshooting](#troubleshooting)
+19. [Documentation](#documentation)
+20. [Acknowledgements](#acknowledgements)
 
 ---
 
@@ -167,6 +169,21 @@ The **Settings → Dependency check** menu and `python main.py doctor` show exac
 
 ## Installation
 
+> **PyPI package name:** the distribution is named **`omnitrace-toolkit`** (import package `omnitrace_toolkit`, CLI `omnitrace-toolkit`). The bare name `omnitrace` is already taken on PyPI by an unrelated project, so using it would conflict. The product and repository remain **OmniTrace**.
+
+### Install from PyPI (once published)
+
+```bash
+python -m pip install omnitrace-toolkit
+
+# Optional extras
+python -m pip install "omnitrace-toolkit[transcription]"
+python -m pip install "omnitrace-toolkit[scene]"
+
+omnitrace-toolkit --version
+omnitrace-toolkit
+```
+
 ### Linux
 
 ```bash
@@ -216,11 +233,12 @@ Run:
 python main.py
 ```
 
-### Editable install / `omnitrace` command
+### Editable install / `omnitrace-toolkit` command
 
 ```bash
 python -m pip install -e .
-omnitrace --version
+omnitrace-toolkit --version
+python -m omnitrace_toolkit --version
 ```
 
 ### Optional extras
@@ -239,14 +257,28 @@ python -m pip install -r requirements-dev.txt
 ### Verify the installation
 
 ```bash
-python main.py --version
-python main.py doctor
+python main.py --version              # repository checkout
+omnitrace-toolkit --version           # installed package
+python -m omnitrace_toolkit doctor
 python -m pytest
 ```
 
 ---
 
 ## Quick Start
+
+In a repository checkout, `python main.py` and the installed `omnitrace-toolkit` command are equivalent:
+
+```bash
+# Repository checkout
+python main.py
+python main.py scan photo.jpg
+
+# Installed package
+omnitrace-toolkit
+omnitrace-toolkit scan photo.jpg
+python -m omnitrace_toolkit scan photo.jpg
+```
 
 ```bash
 # Launch the interactive interface
@@ -491,6 +523,71 @@ Reports include file facts, detected type, metadata with provenance, GPS when av
 
 ---
 
+## Python Library API
+
+Install the package and use OmniTrace directly from Python — no CLI required:
+
+```bash
+python -m pip install omnitrace-toolkit
+```
+
+```python
+import omnitrace_toolkit as ot
+
+# One-call extraction (auto-detect, route, hash, timestamps, metadata)
+result = ot.analyze("photo.jpg")
+print(result.metadata["camera_model"])
+print(result.gps["latitude"], result.gps["longitude"])
+print(result.hashes["sha256"])
+
+# Metadata-only convenience (OCR off by default)
+meta = ot.extract_metadata("document.pdf")
+print(meta["title"], meta["author"])
+
+# Integrity hashing and constant-time verification
+digests = ot.hash_file("archive.zip", ["sha256", "sha512"])
+check = ot.verify_file("archive.zip", digests["sha256"])
+assert check["verified"]
+
+# Reports: JSON / CSV / TXT / HTML
+paths = ot.generate_report(result, "reports", "json,html")
+
+# Workflows
+run = ot.run_workflow(
+    "image_full",
+    "photo.jpg",
+    output_dir="reports",
+    formats=["json", "html"],
+    options={"ocr_enabled": False},
+)
+print(run.steps_completed)
+
+# Batch with per-file error isolation
+summary = ot.batch_analyze(["./files", "./more"], max_workers=4)
+print(summary.succeeded, summary.failed)
+
+# Compare two files
+diff = ot.compare_files("a.json", "b.json", include_results=True)
+
+# Safe archive extraction
+extracted = ot.extract_archive("bundle.zip", "extracted")
+
+# Discovery helpers
+print(ot.list_workflows())
+print(ot.list_themes())
+print(ot.detect_file_type("mystery.bin"))
+
+# Reusable facade
+ot_client = ot.OmniTrace()
+res = ot_client.analyze("video.mp4", options={"ocr_enabled": False})
+```
+
+Main exports: `analyze`, `scan`, `extract_metadata`, `detect_file_type`, `hash_file`, `verify_file`, `compare_files`, `generate_report`, `batch_analyze`, `run_workflow`, `analyze_url`, `extract_archive`, `find_duplicates`, `analyze_timestamps`, `parse_location`, `list_workflows`, `list_themes`, `OmniTrace`, `OmniTraceEngine`, `ConfigManager`, `ExtractionResult`, `BatchSummary`, `WorkflowRun`, and all Pydantic models.
+
+`ExtractionResult` is a Pydantic model with `.to_dict()`, `.model_dump()`, `.sections`, `.metadata`, `.field_provenance`, `.gps`, `.ocr`, `.hashes`, `.timestamps`, `.tables`, `.links`, `.warnings`, `.errors`, and `.missing_fields`.
+
+---
+
 ## Sample Files
 
 The [`examples/`](examples/) directory contains 19 synthesized sample files covering every major engine. Regenerate them at any time:
@@ -507,53 +604,54 @@ See [`examples/README.md`](examples/README.md) for the full list.
 
 ```text
 OmniTrace/
-|-- main.py                     Entry point
+|-- main.py                     Repository entry point (calls omnitrace_toolkit CLI)
 |-- requirements.txt / requirements-dev.txt / pyproject.toml / LICENSE / README.md
 |
-|-- core/
-|   |-- engine.py               Central extraction pipeline
-|   |-- dispatcher.py           File-type routing to extractors and plugins
-|   |-- file_detector.py        Magic-byte + container detection
-|   |-- metadata_manager.py     Unified metadata, provenance, missing fields
-|   |-- workflow.py             Workflow manager and runner
-|   |-- plugin_manager.py       Local extractor plugin loader
-|   |-- config_manager.py       TOML config layering and persistence
-|   |-- theme_manager.py        Theme loading, validation and customization
-|   |-- logger.py               Structured logging with secret redaction
-|   |-- models.py               Pydantic result contracts
-|   |-- constants.py / utils.py Branding, helpers
+|-- omnitrace_toolkit/          Installable Python package (import omnitrace_toolkit)
+|   |-- __init__.py             Public library exports
+|   |-- api.py                  High-level Python API (analyze, batch, hash, report, ...)
+|   |-- __main__.py             python -m omnitrace_toolkit
+|   |-- py.typed                PEP 561 typing marker
+|   |
+|   |-- core/
+|   |   |-- engine.py           Central extraction pipeline
+|   |   |-- dispatcher.py       File-type routing to extractors and plugins
+|   |   |-- file_detector.py    Magic-byte + container detection
+|   |   |-- metadata_manager.py Unified metadata, provenance, missing fields
+|   |   |-- workflow.py         Workflow manager and runner
+|   |   |-- plugin_manager.py   Local extractor plugin loader
+|   |   |-- config_manager.py   TOML config layering and persistence
+|   |   |-- theme_manager.py    Theme loading, validation and customization
+|   |   |-- logger.py           Structured logging with secret redaction
+|   |   |-- models.py           Pydantic result contracts
+|   |   |-- constants.py / utils.py
+|   |
+|   |-- extractors/
+|   |   |-- base.py             BaseExtractor / ModuleResult / context
+|   |   |-- media_common.py     Shared FFprobe/FFmpeg helpers
+|   |   |-- images/             exif, gps, xmp, iptc, ocr, image_properties, svg, scene
+|   |   |-- documents/          pdf, docx, pptx, txt, other (ODT/ODP/EPUB/DOC/PPT)
+|   |   |-- spreadsheets/       xlsx, xls, ods, csv, export
+|   |   |-- audio/              metadata, transcription
+|   |   |-- video/              metadata, subtitles, frames
+|   |   |-- archives/           zip, tar, rar, stream, common safety
+|   |   |-- web/                html, metadata, links, tables, fetch
+|   |   |-- databases/          sqlite, json, xml
+|   |
+|   |-- tools/                  file_hash, duplicate_detector, timestamp_analyzer,
+|   |                           location_parser, batch_processor, metadata_comparator
+|   |-- reports/                json_report, csv_report, text_report, html_report, generator
+|   |-- ui/
+|   |   |-- context.py / display.py
+|   |   |-- app.py              Interactive main menu
+|   |   |-- cli.py              Typer CLI
+|   |   |-- sections/           18 interactive section modules + shared helpers
+|   |
+|   |-- themes/                 classic.toml, dark.toml, monochrome.toml, high_contrast.toml
+|   |-- config/settings.toml    Packaged defaults
+|   |-- plugins/sidecar_notes.py Working example plugin (bundled package data)
 |
-|-- extractors/
-|   |-- base.py                 BaseExtractor / ModuleResult / context
-|   |-- media_common.py         Shared FFprobe/FFmpeg helpers
-|   |-- images/                 exif, gps, xmp, iptc, ocr, image_properties, svg, scene
-|   |-- documents/              pdf, docx, pptx, txt, other (ODT/ODP/EPUB/DOC/PPT)
-|   |-- spreadsheets/           xlsx, xls, ods, csv, export
-|   |-- audio/                  metadata, transcription
-|   |-- video/                  metadata, subtitles, frames
-|   |-- archives/               zip, tar, rar, stream, common safety
-|   |-- web/                    html, metadata, links, tables, fetch
-|   |-- databases/              sqlite, json, xml
-|
-|-- tools/
-|   |-- file_hash.py            Streaming hashing + verification
-|   |-- duplicate_detector.py   Exact + perceptual duplicate detection
-|   |-- timestamp_analyzer.py   Filesystem + embedded timestamp analysis
-|   |-- location_parser.py      Coordinate parsing and map links
-|   |-- batch_processor.py      Batch execution, archive expansion, isolation
-|   |-- metadata_comparator.py  Field-level comparison
-|
-|-- reports/                    json_report, csv_report, text_report, html_report, generator
-|-- ui/
-|   |-- context.py / display.py Shared Rich console, logo, tables, result views
-|   |-- app.py                  Interactive main menu
-|   |-- cli.py                  Typer CLI
-|   |-- sections/               18 interactive section modules + shared helpers
-|
-|-- themes/                     classic.toml, dark.toml, monochrome.toml, high_contrast.toml
-|-- config/settings.toml        Packaged defaults
-|-- plugins/sidecar_notes.py    Working example plugin
-|-- tests/                      160 automated tests
+|-- tests/                      168 automated tests
 |-- examples/                   Synthesized sample files
 |-- docs/                       Architecture, usage, workflows, plugins, security, troubleshooting, development
 |-- scripts/generate_examples.py
@@ -563,11 +661,11 @@ OmniTrace/
 
 ## Configuration & Themes
 
-Defaults live in [`config/settings.toml`](config/settings.toml). User overrides are saved to `~/.config/omnitrace/settings.toml` (or `$XDG_CONFIG_HOME/omnitrace/settings.toml` / `$OMNITRACE_CONFIG_DIR`).
+Defaults live in [`omnitrace_toolkit/config/settings.toml`](omnitrace_toolkit/config/settings.toml). User overrides are saved to `~/.config/omnitrace/settings.toml` (or `$XDG_CONFIG_HOME/omnitrace/settings.toml` / `$OMNITRACE_CONFIG_DIR`).
 
 Layering: **packaged defaults → user settings → runtime CLI overrides**.
 
-Themes are TOML files in [`themes/`](themes/):
+Themes are TOML files in [`omnitrace_toolkit/themes/`](omnitrace_toolkit/themes/):
 
 - **Classic** — professional and minimal
 - **Dark** — low-glare violet/teal palette
@@ -580,9 +678,9 @@ Customize colors, panel border, and header style in **Theme & Appearance → Cus
 
 ## Plugins
 
-Plugins are local Python modules loaded from [`plugins/`](plugins/) and `~/.config/omnitrace/plugins/`. A plugin exposes `get_extractors()` returning `BaseExtractor` subclasses or instances.
+Plugins are local Python modules loaded from [`omnitrace_toolkit/plugins/`](omnitrace_toolkit/plugins/) (bundled example) and `~/.config/omnitrace/plugins/` (user plugins). A plugin exposes `get_extractors()` returning `BaseExtractor` subclasses or instances.
 
-Included working plugin: [`plugins/sidecar_notes.py`](plugins/sidecar_notes.py) reads optional analyst sidecar files (`photo.jpg.notes.txt`, `photo.notes.md`, etc.) and marks them with `external` provenance.
+Included working plugin: [`omnitrace_toolkit/plugins/sidecar_notes.py`](omnitrace_toolkit/plugins/sidecar_notes.py) reads optional analyst sidecar files (`photo.jpg.notes.txt`, `photo.notes.md`, etc.) and marks them with `external` provenance.
 
 Create a starter with `python main.py plugins template my_plugin.py` or **Plugin Manager → Create plugin template**. Only install plugins you trust — plugins execute as normal Python code.
 
@@ -632,7 +730,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-The test suite contains **160 tests** covering detection, extraction, OCR, GPS/XMP fallback, documents, spreadsheets, media, subtitles/frames, archive safety (traversal, bombs, symlinks, encryption flags), web fetching and SSRF defaults, SQLite immutability, XML XXE refusal, workflows, plugins, batch error isolation, comparison, all four report formats, themes/config, CLI commands, and interactive startup/extraction flows.
+The test suite contains **168 tests** covering detection, extraction, OCR, GPS/XMP fallback, documents, spreadsheets, media, subtitles/frames, archive safety (traversal, bombs, symlinks, encryption flags), web fetching and SSRF defaults, SQLite immutability, XML XXE refusal, workflows, plugins, batch error isolation, comparison, all four report formats, themes/config, CLI commands, and interactive startup/extraction flows.
 
 Useful commands:
 
@@ -644,11 +742,49 @@ python -m compileall -q core extractors tools reports ui
 
 ---
 
+## Building & Publishing to PyPI
+
+See [`docs/PUBLISHING.md`](docs/PUBLISHING.md) for the full release checklist. The project is already configured as a PEP 517/518 package (`pyproject.toml`). Build and validate locally:
+
+```bash
+python -m pip install -r requirements-dev.txt      # includes build + twine
+python -m build                                    # creates dist/*.whl and dist/*.tar.gz
+python -m twine check dist/*
+```
+
+Test the wheel in a clean environment before uploading:
+
+```bash
+python -m venv /tmp/omnitrace-wheel-test
+source /tmp/omnitrace-wheel-test/bin/activate      # Windows: ...\Scripts\activate
+python -m pip install dist/omnitrace_toolkit-1.0.0-py3-none-any.whl
+omnitrace-toolkit --version
+python -c "import omnitrace_toolkit as ot; print(ot.__version__)"
+```
+
+Publish (requires a PyPI API token; never commit tokens):
+
+```bash
+# Optional: TestPyPI first
+python -m twine upload --repository testpypi dist/*
+
+# Production PyPI
+python -m twine upload dist/*
+```
+
+PyPI credentials are configured via `~/.pypirc`, `TWINE_USERNAME=__token__`, and `TWINE_PASSWORD=pypi-...` (or trusted publishing in GitHub Actions). OmniTrace does not upload anything automatically.
+
+**Name note:** `omnitrace` is already occupied on PyPI, so this package publishes as **`omnitrace-toolkit`** with import namespace **`omnitrace_toolkit`** and console command **`omnitrace-toolkit`**. Before releasing, verify the name is still available.
+
+Included package data: `config/settings.toml`, all `themes/*.toml`, and the bundled `plugins/sidecar_notes.py` + plugin README. The wheel is pure Python (`py3-none-any`).
+
+---
+
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| `ModuleNotFoundError` | Activate the virtualenv and run `python -m pip install -r requirements.txt` |
+| `ModuleNotFoundError` | Install the package (`python -m pip install omnitrace-toolkit` or `python -m pip install -e .`) and activate the right virtualenv |
 | OCR unavailable | Install `tesseract` on PATH, or set `ocr.tesseract_cmd` to its absolute path |
 | Audio/video unavailable | Install `ffmpeg` and `ffprobe`; optionally set `ffmpeg.ffmpeg_cmd` / `ffmpeg.ffprobe_cmd` |
 | RAR unavailable | Install `unrar` (or `unar`/`bsdtar`/`7z`) on PATH and keep `rarfile` installed |
@@ -674,8 +810,9 @@ More detail: [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md).
 - [`docs/SECURITY_AND_PRIVACY.md`](docs/SECURITY_AND_PRIVACY.md) — threat model and safeguards
 - [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — common issues
 - [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) — adding extractors and running tests
+- [`docs/PUBLISHING.md`](docs/PUBLISHING.md) — PyPI/TestPyPI release checklist
 - [`examples/README.md`](examples/README.md) — sample file catalogue
-- [`plugins/README.md`](plugins/README.md) — plugin quick reference
+- [`omnitrace_toolkit/plugins/README.md`](omnitrace_toolkit/plugins/README.md) — plugin quick reference
 
 ---
 

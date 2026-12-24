@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from extractors.audio.transcription import transcription_status
-from extractors.video.frames import extract_frames
-from extractors.video.subtitles import parse_subtitle_text
+from omnitrace_toolkit.extractors.audio.transcription import transcription_status
+from omnitrace_toolkit.extractors.video.frames import extract_frames
+from omnitrace_toolkit.extractors.video.subtitles import parse_subtitle_text
 
 
 def test_audio_metadata(engine, examples_dir):

@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from core.engine import OmniTraceEngine
-from tools.duplicate_detector import find_duplicates, hamming_distance, perceptual_hash
+from omnitrace_toolkit.core.engine import OmniTraceEngine
+from omnitrace_toolkit.tools.duplicate_detector import find_duplicates, hamming_distance, perceptual_hash
 
 
 def test_sample_image_full_extraction(engine, examples_dir):

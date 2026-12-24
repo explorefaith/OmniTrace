@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from ui.cli import app
+from omnitrace_toolkit.ui.cli import app
 
 runner = CliRunner()
 

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from core.engine import OmniTraceEngine
+from omnitrace_toolkit.core.engine import OmniTraceEngine
 
 
 def test_xlsx_extraction(engine, examples_dir):
@@ -111,7 +111,7 @@ def test_spreadsheet_export_csv_and_json(engine, examples_dir, tmp_path):
     import csv
     import json
 
-    from extractors.spreadsheets.export import export_sheets, extract_sheet_payloads
+    from omnitrace_toolkit.extractors.spreadsheets.export import export_sheets, extract_sheet_payloads
 
     result = engine.analyze(examples_dir / "sample_spreadsheet.xlsx", options={"ocr_enabled": False})
     payloads = extract_sheet_payloads(result)
@@ -145,7 +145,7 @@ def test_csv_and_ods_sheet_export(engine, examples_dir, tmp_path):
     import csv
     import json
 
-    from extractors.spreadsheets.export import export_sheets, extract_sheet_payloads
+    from omnitrace_toolkit.extractors.spreadsheets.export import export_sheets, extract_sheet_payloads
 
     csv_result = engine.analyze(examples_dir / "sample_data.csv", options={"ocr_enabled": False})
     payloads = extract_sheet_payloads(csv_result)

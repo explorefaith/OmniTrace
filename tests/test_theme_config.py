@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from core.config_manager import ConfigManager, dump_toml
-from core.logger import redact_secrets, setup_logging
-from core.theme_manager import COLOR_ROLES, Theme, ThemeError, ThemeManager
+from omnitrace_toolkit.core.config_manager import ConfigManager, dump_toml
+from omnitrace_toolkit.core.logger import redact_secrets, setup_logging
+from omnitrace_toolkit.core.theme_manager import COLOR_ROLES, Theme, ThemeError, ThemeManager
 
 
 def test_builtin_themes_load():

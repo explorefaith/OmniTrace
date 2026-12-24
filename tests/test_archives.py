@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from extractors.archives.common import analyze_entry_path, safe_extract
+from omnitrace_toolkit.extractors.archives.common import analyze_entry_path, safe_extract
 
 
 def test_zip_inspection(engine, examples_dir):

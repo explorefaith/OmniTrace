@@ -4,12 +4,12 @@ import csv
 import json
 from pathlib import Path
 
-from reports.csv_report import CSV_COLUMNS
-from reports.generator import generate_batch_outputs, generate_reports
-from reports.html_report import render_html
-from reports.json_report import render_json
-from reports.text_report import render_result_text
-from tools.batch_processor import BatchProcessor
+from omnitrace_toolkit.reports.csv_report import CSV_COLUMNS
+from omnitrace_toolkit.reports.generator import generate_batch_outputs, generate_reports
+from omnitrace_toolkit.reports.html_report import render_html
+from omnitrace_toolkit.reports.json_report import render_json
+from omnitrace_toolkit.reports.text_report import render_result_text
+from omnitrace_toolkit.tools.batch_processor import BatchProcessor
 
 
 def test_generate_all_report_formats(engine, examples_dir, tmp_path):

@@ -39,7 +39,7 @@ def examples_dir(project_root: Path) -> Path:
 
 @pytest.fixture()
 def engine(isolated_user_config):
-    from core.config_manager import ConfigManager
-    from core.engine import OmniTraceEngine
+    from omnitrace_toolkit.core.config_manager import ConfigManager
+    from omnitrace_toolkit.core.engine import OmniTraceEngine
 
     return OmniTraceEngine(ConfigManager())

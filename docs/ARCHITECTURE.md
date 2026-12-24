@@ -29,7 +29,7 @@ ExtractionResult (Pydantic model, JSON-serialisable)
    +--> Metadata comparison
 ```
 
-## Core modules (`core/`)
+## Core modules (`omnitrace_toolkit/core/`)
 
 | Module | Responsibility |
 |---|---|
@@ -45,7 +45,7 @@ ExtractionResult (Pydantic model, JSON-serialisable)
 | `logger.py` | Structured JSON file logging and secret redaction. |
 | `constants.py` / `utils.py` | Branding, time/JSON helpers, entity extraction, path safety. |
 
-## Extractors (`extractors/`)
+## Extractors (`omnitrace_toolkit/extractors/`)
 
 Every extractor subclasses `BaseExtractor` and implements `extract(context) -> ModuleResult`.
 
@@ -83,7 +83,7 @@ The report layer renders these labels explicitly. OCR text is also placed in `re
 
 ## Timestamp semantics
 
-`tools/timestamp_analyzer.py` separates:
+`omnitrace_toolkit/tools/timestamp_analyzer.py` separates:
 
 - filesystem `mtime` (content modification on this copy)
 - filesystem `atime` (last access; may be lazy/disabled)
@@ -103,10 +103,10 @@ It builds a chronological timeline and comparisons with explanatory notes. Diffe
 
 ## Adding an extractor
 
-1. Create a module under the appropriate `extractors/<category>/` directory.
+1. Create a module under the appropriate `omnitrace_toolkit/extractors/<category>/` directory.
 2. Subclass `BaseExtractor`; set `name`, `category`, `provenance`, `description`, `steps`, and availability requirements.
 3. Implement `extract(context)` and return `self._result(...)`.
-4. Route it in `core/dispatcher.py` (or register it as a plugin).
-5. Add tests and, if needed, a built-in workflow in `core/workflow.py`.
+4. Route it in `omnitrace_toolkit/core/dispatcher.py` (or register it as a plugin).
+5. Add tests and, if needed, a built-in workflow in `omnitrace_toolkit/core/workflow.py`.
 
 See `docs/DEVELOPMENT.md` for a walkthrough.

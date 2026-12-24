@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OmniTrace entry point.
+"""Repository entry point for OmniTrace Toolkit.
 
 Explore. Extract. Understand.
 Creator: @explorefaith
@@ -18,17 +18,18 @@ if str(_PROJECT_ROOT) not in sys.path:
 
 def main() -> None:
     try:
-        from ui.cli import app
+        from omnitrace_toolkit.ui.cli import app
     except ModuleNotFoundError as exc:
         missing = exc.name or str(exc)
         print(
             "OmniTrace could not start because a required Python dependency is missing: "
             f"{missing}\n\n"
-            "Install the dependencies with:\n"
+            "Install the package and dependencies with:\n"
+            "  python -m pip install -e .\n\n"
+            "Or install the runtime dependencies only:\n"
             "  python -m pip install -r requirements.txt\n\n"
             "If you are using the project virtual environment, run:\n"
-            "  .venv/bin/python main.py\n"
-            "or activate it first.",
+            "  .venv/bin/python main.py",
             file=sys.stderr,
         )
         raise SystemExit(2) from exc
