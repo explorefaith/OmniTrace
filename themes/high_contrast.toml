@@ -1,0 +1,23 @@
+name = "high_contrast"
+display_name = "High Contrast"
+description = "Accessibility-focused palette with maximum contrast and clear status differentiation."
+
+[colors]
+primary = "#00ffff"
+secondary = "#ffff00"
+accent = "#ff00ff"
+success = "#00ff00"
+warning = "#ffaa00"
+error = "#ff4444"
+muted = "#ffffff"
+text = "#ffffff"
+surface = "#000000"
+border = "#ffffff"
+
+[components]
+header = "bold"
+logo = "bold"
+panel_box = "heavy"
+table_header = "bold"
+progress = "bar"
+section_rule = "bold"

@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omnitrace"
+version = "1.0.0"
+description = "OmniTrace — Universal Data Extraction & Digital Forensics Toolkit. Explore. Extract. Understand."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "@explorearafat" }]
+keywords = ["forensics", "metadata", "exif", "gps", "ocr", "pdf", "extraction", "digital-forensics", "cli"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Utilities",
+]
+dependencies = [
+  "rich>=13.7.0",
+  "typer>=0.12.0",
+  "pydantic>=2.6.0",
+  "Pillow>=10.0.0",
+  "pillow-heif>=0.16.0",
+  "pytesseract>=0.3.10",
+  "PyMuPDF>=1.24.0",
+  "python-docx>=1.1.0",
+  "python-pptx>=0.6.23",
+  "openpyxl>=3.1.0",
+  "xlrd>=2.0.1",
+  "odfpy>=1.4.1",
+  "PyYAML>=6.0",
+  "beautifulsoup4>=4.12.0",
+  "requests>=2.31.0",
+  "defusedxml>=0.7.1",
+  "charset-normalizer>=3.3.0",
+  "mutagen>=1.47.0",
+  "rarfile>=4.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+transcription = ["faster-whisper>=1.0.0"]
+scene = ["transformers>=4.40.0", "torch>=2.2.0"]
+
+[project.scripts]
+omnitrace = "main:main"
+
+[project.urls]
+Homepage = "https://github.com/explorearafat"
+Source = "https://github.com/explorearafat"
+Instagram = "https://instagram.com/explorearafat"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core*", "extractors*", "tools*", "reports*", "ui*"]
+exclude = ["tests*", "examples*", "scripts*", "plugins*", "docs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

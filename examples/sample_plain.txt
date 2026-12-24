@@ -1,0 +1,5 @@
+OmniTrace plain text sample.
+
+Line two contains an email address: alice@example.com and a URL: https://example.com/omnitrace
+
+Line four closes the sample.

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OmniTrace Sample Page</title>
+  <meta name="description" content="A synthetic HTML page for testing web metadata extraction.">
+  <meta name="author" content="OmniTrace Sample">
+  <meta name="keywords" content="omnitrace, sample, html, metadata">
+  <meta property="og:title" content="OmniTrace Sample Page">
+  <meta property="og:description" content="Open Graph description for the sample page.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://example.com/sample-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://example.com/sample">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OmniTrace Sample Page"}</script>
+</head>
+<body>
+  <h1>OmniTrace Sample Page</h1>
+  <p>This page contains headings, links, images and a table for extraction tests.</p>
+  <p>Contact <a href="mailto:hello@example.com">hello@example.com</a> or visit <a href="https://example.com/docs">the documentation</a>.</p>
+  <p><a href="/relative/path">Relative link</a> and <a href="#section">fragment link</a>.</p>
+  <img src="images/sample.png" alt="Sample image" width="320" height="200">
+  <table>
+    <caption>Sample metrics</caption>
+    <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+    <tbody><tr><td>Extractors</td><td>30+</td></tr><tr><td>Reports</td><td>4</td></tr></tbody>
+  </table>
+  <form action="/subscribe" method="post">
+    <input type="email" name="email" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</body>
+</html>

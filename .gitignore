@@ -1,0 +1,33 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OmniTrace runtime outputs (generated reports, frames, extractions)
+reports_output/
+*_frames/
+*_attachments/
+*_extracted/
+*_sheets/
+
+# Local logs and temporary files
+logs/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# KDE folder metadata
+.directory

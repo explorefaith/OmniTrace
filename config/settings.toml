@@ -1,0 +1,97 @@
+# OmniTrace default configuration
+# Explore. Extract. Understand.
+# User overrides are stored in ~/.config/omnitrace/settings.toml (or $XDG_CONFIG_HOME).
+
+[general]
+app_name = "OmniTrace"
+interactive_logo = true
+confirm_destructive = true
+
+[extraction]
+max_file_size_mb = 512
+max_text_chars = 500000
+max_table_rows = 500
+max_links = 2000
+include_hidden = false
+follow_symlinks = false
+ocr_enabled = true
+ocr_min_confidence = 35
+hash_algorithms = ["sha256", "sha1", "md5"]
+image_ocr_max_dimension = 2600
+pdf_ocr_max_pages = 8
+
+[ocr]
+engine = "auto"
+tesseract_cmd = ""
+language = "eng"
+psm = 6
+timeout_seconds = 120
+
+[transcription]
+engine = "auto"
+model = "base"
+language = ""
+timeout_seconds = 1800
+
+[ffmpeg]
+ffmpeg_cmd = ""
+ffprobe_cmd = ""
+frame_max_count = 12
+frame_default_time = 0.0
+subtitle_max_cues = 2000
+
+[archive]
+max_entries = 10000
+max_total_uncompressed_mb = 512
+max_compression_ratio = 100
+max_extract_depth = 2
+allow_symlinks = false
+default_extract = false
+
+[web]
+timeout_seconds = 15
+max_response_mb = 5
+max_redirects = 5
+user_agent = "OmniTrace/1.0 (+local forensic metadata toolkit)"
+requests_per_minute = 30
+# Secure default: only public internet addresses are fetched. Set to true only
+# for trusted local testing targets (e.g. a localhost documentation server).
+allow_private_addresses = false
+
+[hash]
+chunk_size = 1048576
+algorithms = ["sha256", "sha1", "md5"]
+
+[duplicates]
+perceptual_threshold = 8
+include_images = true
+
+[batch]
+max_workers = 1
+recursive = true
+expand_archives = false
+continue_on_error = true
+
+[reporting]
+default_format = "json"
+default_output_dir = "reports_output"
+include_ocr_text = true
+include_raw_sections = true
+html_theme = "dark"
+
+[logging]
+level = "WARNING"
+file = ""
+max_bytes = 1048576
+backup_count = 2
+
+[appearance]
+theme = "classic"
+no_color = false
+
+[plugins]
+enabled = true
+directories = ["plugins"]
+
+[location]
+map_provider = "openstreetmap"

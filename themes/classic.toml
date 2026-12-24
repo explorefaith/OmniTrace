@@ -1,0 +1,23 @@
+name = "classic"
+display_name = "Classic"
+description = "Professional and minimal. Balanced blue and slate tones for everyday terminal work."
+
+[colors]
+primary = "#3b82f6"
+secondary = "#64748b"
+accent = "#0ea5e9"
+success = "#16a34a"
+warning = "#d97706"
+error = "#dc2626"
+muted = "#64748b"
+text = "#e2e8f0"
+surface = "#1e293b"
+border = "#475569"
+
+[components]
+header = "bold"
+logo = "bold"
+panel_box = "rounded"
+table_header = "bold"
+progress = "bar"
+section_rule = "dim"

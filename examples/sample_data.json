@@ -1,0 +1,31 @@
+{
+  "title": "OmniTrace Sample JSON",
+  "author": "Alice Example",
+  "created": "2024-05-17T14:22:10Z",
+  "description": "Synthetic JSON data for structure and table extraction.",
+  "records": [
+    {
+      "id": 1,
+      "name": "Alpha",
+      "tags": [
+        "a",
+        "b"
+      ],
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "Beta",
+      "tags": [
+        "c"
+      ],
+      "active": false
+    },
+    {
+      "id": 3,
+      "name": "Gamma",
+      "tags": [],
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+name = "dark"
+display_name = "Dark"
+description = "Elegant low-glare terminal palette with restrained violet and teal accents."
+
+[colors]
+primary = "#8b5cf6"
+secondary = "#7c8798"
+accent = "#14b8a6"
+success = "#34d399"
+warning = "#fbbf24"
+error = "#f87171"
+muted = "#7c8798"
+text = "#f1f5f9"
+surface = "#111827"
+border = "#374151"
+
+[components]
+header = "bold"
+logo = "bold"
+panel_box = "rounded"
+table_header = "bold"
+progress = "bar"
+section_rule = "dim"

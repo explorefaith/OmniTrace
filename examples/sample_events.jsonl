@@ -1,0 +1,4 @@
+{"event": "start", "seq": 1, "ok": false}
+{"event": "scan", "seq": 2, "ok": true}
+{"event": "extract", "seq": 3, "ok": false}
+{"event": "report", "seq": 4, "ok": true}

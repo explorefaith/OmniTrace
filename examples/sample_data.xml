@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <title>OmniTrace Sample Catalog</title>
+  <author>Alice Example</author>
+  <description>Synthetic XML data for secure structure extraction.</description>
+  <book id="b1" available="true">
+    <dc:title>Forensic Metadata Handbook</dc:title>
+    <year>2024</year>
+    <link href="https://example.com/books/b1">Details</link>
+  </book>
+  <book id="b2" available="false">
+    <dc:title>Local-First Extraction</dc:title>
+    <year>2025</year>
+  </book>
+</catalog>
